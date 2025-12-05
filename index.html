@@ -1,0 +1,88 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kazo Loan Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 350px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #aaa;
+            border-radius: 10px;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>Welcome to my website built from Kazo</h1>
+    <h2>Loan Calculator</h2>
+
+    <div class="box">
+        <input id="amount" type="number" placeholder="Loan Amount (UGX)">
+        <input id="rate" type="number" placeholder="Interest Rate (%) per month">
+        <input id="months" type="number" placeholder="Months to Repay">
+
+        <button onclick="calculateLoan()">Calculate</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateLoan() {
+            let A = Number(document.getElementById("amount").value);
+            let R = Number(document.getElementById("rate").value) / 100;
+            let M = Number(document.getElementById("months").value);
+
+            if (A <= 0 || R < 0 || M <= 0) {
+                document.getElementById("result").innerHTML = "Please fill all fields correctly.";
+                return;
+            }
+
+            let totalInterest = A * R * M;
+            let total = A + totalInterest;
+            let monthly = total / M;
+
+            document.getElementById("result").innerHTML =
+                "<strong>Monthly Payment:</strong> UGX " + monthly.toFixed(0) + "<br>" +
+                "<strong>Total Interest:</strong> UGX " + totalInterest.toFixed(0) + "<br>" +
+                "<strong>Total Payment:</strong> UGX " + total.toFixed(0);
+        }
+    </script>
+
+</body>
+</html>
